@@ -1,0 +1,246 @@
+{
+  "title": "Smart Treasury for the ::Modern CFO:: 🏦",
+  "hashtags": [
+    "#CommercialBanking",
+    "#Treasury",
+    "#CFO",
+    "#CashManagement",
+    "#FinTech",
+    "#Banking",
+    "#Finance"
+  ],
+  "subtext": "Real-time visibility. Automated optimization. One platform.",
+  "content": [
+    {
+      "header": "Smart Treasury Modern CFO",
+      "summary": "Title slide — Citi commercial banking hook with key stats",
+      "description": [
+        {
+          "type": "text",
+          "value": "::Real-time visibility. Automated optimization.:: One platform to manage global cash, liquidity, and risk — so your treasury works as fast as your business."
+        },
+        {
+          "type": "stats",
+          "value": [
+            { "header": "Countries", "count": "95+" },
+            { "header": "Daily Flows", "count": "$4T" },
+            { "header": "Platform", "count": "1" }
+          ]
+        },
+        {
+          "type": "keyword-list",
+          "value": [
+            { "key": "Cash Management", "text": "" },
+            { "key": "Liquidity", "text": "" },
+            { "key": "FX Hedging", "text": "" },
+            { "key": "Trade Finance", "text": "" },
+            { "key": "Payments", "text": "" }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "The Hidden Cost of Manual Treasury",
+      "summary": "Pain points with red-highlighted stat cards",
+      "description": [
+        {
+          "type": "text",
+          "value": "Most CFOs don't see the money they're losing every single day."
+        },
+        {
+          "type": "list",
+          "value": [
+            "::Manual Reconciliation:: — Finance teams spend hours matching transactions across fragmented bank portals and spreadsheets. ::12+ hrs/week wasted::",
+            "::Fragmented Visibility:: — Cash positions scattered across 15+ bank accounts with no single source of truth until end-of-day. ::24hr blind spots::",
+            "::Idle Cash Sitting Uninvested:: — Surplus balances earn nothing while short-term investment windows close before you even see them. ::$2.3M avg. annual loss::",
+            "::FX Exposure Unhedged:: — Cross-border payables and receivables swing with currency volatility, eating into margins. ::3-7% margin erosion::"
+          ]
+        },
+        {
+          "type": "callout",
+          "value": {
+            "variant": "warning",
+            "text": "The real cost isn't in fees. It's in the opportunities your treasury misses every single day."
+          }
+        }
+      ]
+    },
+    {
+      "header": "What Modern Treasury Looks Like",
+      "summary": "Four-step vertical flow — the solution pillars",
+      "description": [
+        {
+          "type": "text",
+          "value": "Four pillars. One integrated platform. Zero spreadsheets."
+        },
+        {
+          "type": "flowchart",
+          "value": [
+            { "title": "Real-Time Visibility", "description": "Consolidated view of every account, every entity, every currency — updated in real time, not end-of-day." },
+            { "title": "Automated Sweeps", "description": "Rules-based cash concentration and zero-balancing across accounts — no manual transfers, no idle balances.", "highlight": true },
+            { "title": "Predictive Positioning", "description": "AI-driven cash forecasting that anticipates inflows and outflows — position cash before you need it." },
+            { "title": "Optimized Returns", "description": "Automatically deploy surplus cash into short-term instruments — money markets, repos, time deposits.", "highlight": true }
+          ]
+        },
+        {
+          "type": "callout",
+          "value": {
+            "variant": "tip",
+            "text": "Result: From 24hr lag to real-time. From manual to autonomous. From cost center to profit driver."
+          }
+        }
+      ]
+    },
+    {
+      "header": "One Dashboard. Every Account.",
+      "summary": "Dashboard stats cards — global cash position at a glance",
+      "description": [
+        {
+          "type": "text",
+          "value": "See your entire global cash position in a single view."
+        },
+        {
+          "type": "stats",
+          "value": [
+            { "header": "Global Cash Position", "count": "$847M" },
+            { "header": "Invested Surplus", "count": "$124M ↑18%" },
+            { "header": "Multi-Currency", "count": "47 currencies" },
+            { "header": "Smart Alerts", "count": "24/7" }
+          ]
+        },
+        {
+          "type": "callout",
+          "value": {
+            "variant": "tip",
+            "text": "Cash Flow Forecast — AI-powered 90-day rolling forecast with 93% accuracy — informed by historical patterns, AR/AP schedules, and market data."
+          }
+        }
+      ]
+    },
+    {
+      "header": "Intelligent Cash Positioning",
+      "summary": "Decision tree — automated surplus routing logic",
+      "description": [
+        {
+          "type": "text",
+          "value": "Your surplus works 24/7 — automatically routed to the highest-yield option."
+        },
+        {
+          "type": "decision-tree",
+          "value": {
+            "nodes": [
+              { "id": 1, "text": "Cash Surplus Detected", "type": "start" },
+              { "id": 2, "text": "Above threshold?", "type": "decision" },
+              { "id": 3, "text": "Auto-Sweep — Concentrate into master account and deploy to overnight instruments", "type": "result", "label": "YES" },
+              { "id": 4, "text": "Hold & Monitor — Maintain operating buffer, alert treasury if balance drops below floor", "type": "result", "label": "NO" }
+            ],
+            "connections": [
+              { "from": 1, "to": 2 },
+              { "from": 2, "to": 3, "label": "YES" },
+              { "from": 2, "to": 4, "label": "NO" }
+            ]
+          }
+        },
+        {
+          "type": "two-columns",
+          "value": {
+            "header1": "Auto-Sweep Options",
+            "header2": "Hold & Monitor Options",
+            "leftColumn": "Money Market — Low risk, same-day\nTime Deposit — Higher yield, 30d",
+            "rightColumn": "Set Alert — Notify at floor\nForecast — Predict next surplus"
+          }
+        }
+      ]
+    },
+    {
+      "header": "Global Scale, Local Precision",
+      "summary": "Stats + feature list — Citi's global network",
+      "description": [
+        {
+          "type": "text",
+          "value": "The world's most extensive commercial banking network — at your fingertips."
+        },
+        {
+          "type": "stats",
+          "value": [
+            { "header": "Countries", "count": "95+" },
+            { "header": "Currencies", "count": "140+" },
+            { "header": "Clearing", "count": "24/7" }
+          ]
+        },
+        {
+          "type": "list",
+          "value": [
+            "::Cross-Border Payments in Minutes:: — Same-day settlement across major corridors. No more 2-3 day waits for international wires.",
+            "::Regulatory Compliance Built In:: — Automated KYC, AML screening, and sanctions checking — across every jurisdiction you operate in.",
+            "::Local Account Structures:: — In-country accounts with local IBAN/sort codes — receive and pay like a domestic company, anywhere."
+          ]
+        },
+        {
+          "type": "callout",
+          "value": {
+            "variant": "tip",
+            "text": "One relationship. One platform. Every market. No correspondent banking delays, no fragmented portals."
+          }
+        }
+      ]
+    },
+    {
+      "header": "Live in 4 Weeks",
+      "summary": "Onboarding roadmap — week-by-week timeline",
+      "description": [
+        {
+          "type": "text",
+          "value": "From first call to full deployment — here's what the journey looks like."
+        },
+        {
+          "type": "roadmap",
+          "value": [
+            {
+              "emoji": "✓",
+              "title": "Week 1 — Discovery & Assessment",
+              "description": "Map your current treasury structure, bank relationships, and pain points. Define target operating model. Tasks: Account mapping, Cash flow analysis, Gap assessment"
+            },
+            {
+              "emoji": "✓",
+              "title": "Week 2 — Integration & Configuration",
+              "description": "Connect ERP systems, configure sweep rules, set up multi-entity account structures and approval workflows. Tasks: ERP connection, Sweep rules, User roles"
+            },
+            {
+              "emoji": "●",
+              "title": "Week 3 — Testing & Validation",
+              "description": "Parallel run with existing processes. Validate balances, test alert thresholds, and train your team. Tasks: Parallel run, UAT, Training"
+            },
+            {
+              "emoji": "☆",
+              "title": "Week 4 — Go Live & Optimize",
+              "description": "Full production cutover. Dedicated support team monitors first 30 days and tunes automation rules. Tasks: Go-live, Monitoring, Optimization"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "Let's Optimize Your Treasury",
+      "summary": "CTA slide — schedule consultation with Citi advisor",
+      "description": [
+        {
+          "type": "text",
+          "value": "Schedule a consultation with your Citi advisor. We'll map your current state and show you exactly where the gains are."
+        },
+        {
+          "type": "list",
+          "value": [
+            "::No commitment:: — Explore at your own pace",
+            "::Free assessment:: — We map your treasury gaps",
+            "::Live in 4 weeks:: — Fast onboarding guaranteed"
+          ]
+        },
+        {
+          "type": "subtext",
+          "value": "treasury@citi.com | 1-800-CITI-BANK"
+        }
+      ]
+    }
+  ]
+}
