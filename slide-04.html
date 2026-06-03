@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1350px; overflow: hidden; }
+
+.slide {
+  width: 1080px; height: 1350px;
+  background: #F7F9FC;
+  position: relative;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.top-accent {
+  display: flex; height: 8px; width: 100%;
+}
+.bar-blue { flex: 3; background: #003B70; }
+.bar-light { flex: 2; background: #008BD0; }
+.bar-red { flex: 1; background: #E1251B; }
+
+.accent-line {
+  position: absolute; left: 0; top: 20%; height: 60%; width: 3px;
+  background: linear-gradient(to bottom, transparent, rgba(0,139,208,0.4), transparent);
+}
+
+.top-bar {
+  padding: 48px 70px 0 70px;
+  position: relative; z-index: 2;
+}
+
+.label {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: #008BD0;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.label::before {
+  content: ''; display: block;
+  width: 28px; height: 2px; background: #008BD0;
+}
+
+.heading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 76px; font-weight: 800;
+  line-height: 0.95; letter-spacing: -3px;
+  color: #003B70; margin-bottom: 16px;
+}
+.heading .accent { color: #008BD0; }
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px; color: rgba(0,59,112,0.4);
+  line-height: 1.5;
+}
+
+.content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 24px 70px;
+  position: relative; z-index: 2;
+}
+
+/* Dashboard cards grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.dash-card {
+  padding: 28px 24px;
+  background: #ffffff;
+  border: 1px solid rgba(0,59,112,0.08);
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,59,112,0.06);
+  position: relative;
+  overflow: hidden;
+}
+.dash-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(to right, #008BD0, #003B70);
+}
+
+.card-icon {
+  font-size: 30px;
+  margin-bottom: 14px;
+}
+
+.card-value {
+  font-family: 'Manrope', sans-serif;
+  font-size: 42px; font-weight: 800;
+  color: #003B70; line-height: 1;
+  margin-bottom: 6px;
+}
+.card-value .up { color: #10B981; font-size: 28px; }
+.card-value .unit { font-size: 22px; color: rgba(0,59,112,0.4); font-weight: 500; }
+
+.card-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px; font-weight: 600;
+  color: #008BD0;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px; color: rgba(0,59,112,0.4);
+  line-height: 1.4;
+}
+
+/* Wide card - spans full width */
+.wide-card {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 28px;
+  padding: 24px 28px;
+  background: #ffffff;
+  border: 1px solid rgba(0,139,208,0.15);
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,59,112,0.06);
+}
+.wide-card::before { display: none; }
+
+.wide-card-content { flex: 1; }
+
+.mini-bars {
+  display: flex; gap: 6px; align-items: flex-end; height: 60px;
+}
+.mini-bar {
+  width: 16px; border-radius: 4px 4px 0 0;
+  background: rgba(0,139,208,0.2);
+}
+.mini-bar.active { background: #008BD0; }
+
+.footer-bar {
+  padding: 20px 70px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(0,59,112,0.08);
+  position: relative; z-index: 6;
+  margin-top: auto;
+}
+.footer-text { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(0,59,112,0.25); letter-spacing: 1px; }
+.slide-num { font-family: 'Inter', sans-serif; font-size: 17px; color: rgba(0,59,112,0.25); letter-spacing: 2px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-accent">
+    <div class="bar-blue"></div><div class="bar-light"></div><div class="bar-red"></div>
+  </div>
+  <div class="accent-line"></div>
+
+  <div class="top-bar">
+    <div class="label">Dashboard</div>
+    <div class="heading">One Dashboard.<br><span class="accent">Every Account.</span></div>
+    <div class="subtitle">See your entire global cash position in a single view.</div>
+  </div>
+
+  <div class="content">
+    <div class="cards-grid">
+      <div class="dash-card">
+        <div class="card-icon">&#128179;</div>
+        <div class="card-label">Global Cash Position</div>
+        <div class="card-value">$847M</div>
+        <div class="card-desc">Consolidated across 42 entities in 28 countries — live, not end-of-day.</div>
+      </div>
+
+      <div class="dash-card">
+        <div class="card-icon">&#128200;</div>
+        <div class="card-label">Invested Surplus</div>
+        <div class="card-value">$124M <span class="up">&#8593;18%</span></div>
+        <div class="card-desc">Auto-deployed into overnight repos and money markets.</div>
+      </div>
+
+      <div class="dash-card">
+        <div class="card-icon">&#127760;</div>
+        <div class="card-label">Multi-Currency</div>
+        <div class="card-value">47 <span class="unit">currencies</span></div>
+        <div class="card-desc">Real-time FX rates with automated hedging recommendations.</div>
+      </div>
+
+      <div class="dash-card">
+        <div class="card-icon">&#128276;</div>
+        <div class="card-label">Smart Alerts</div>
+        <div class="card-value">24/7</div>
+        <div class="card-desc">Threshold alerts, anomaly detection, and approval workflows — always on.</div>
+      </div>
+
+      <div class="wide-card">
+        <div class="wide-card-content">
+          <div class="card-label">Cash Flow Forecast</div>
+          <div class="card-desc" style="font-size: 19px; color: rgba(0,59,112,0.55);">AI-powered 90-day rolling forecast with <strong style="color: #003B70;">93% accuracy</strong> — informed by historical patterns, AR/AP schedules, and market data.</div>
+        </div>
+        <div class="mini-bars">
+          <div class="mini-bar" style="height: 25px;"></div>
+          <div class="mini-bar" style="height: 35px;"></div>
+          <div class="mini-bar active" style="height: 50px;"></div>
+          <div class="mini-bar" style="height: 40px;"></div>
+          <div class="mini-bar active" style="height: 60px;"></div>
+          <div class="mini-bar" style="height: 45px;"></div>
+          <div class="mini-bar active" style="height: 55px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">Citi Commercial Banking</div>
+    <div class="slide-num">04 / 08</div>
+    <div class="footer-text">citi.com/commercial</div>
+  </div>
+</div>
+</body>
+</html>

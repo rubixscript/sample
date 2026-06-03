@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1350px; overflow: hidden; }
+
+.slide {
+  width: 1080px; height: 1350px;
+  background: #F7F9FC;
+  position: relative;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top accent bar */
+.top-accent {
+  display: flex; height: 8px; width: 100%;
+}
+.bar-blue { flex: 3; background: #003B70; }
+.bar-light { flex: 2; background: #008BD0; }
+.bar-red { flex: 1; background: #E1251B; }
+
+/* Subtle circle decorations */
+.circle-bg {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; height: 900px;
+  border: 2px solid rgba(0,59,112,0.04);
+  border-radius: 50%;
+}
+.circle-bg-2 {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 680px; height: 680px;
+  border: 2px solid rgba(0,59,112,0.03);
+  border-radius: 50%;
+}
+
+/* Dots pattern */
+.dots-pattern {
+  position: absolute;
+  top: 220px; right: 80px;
+  display: grid; grid-template-columns: repeat(5, 10px);
+  gap: 14px; opacity: 0.06;
+}
+.dot-p { width: 10px; height: 10px; background: #003B70; border-radius: 50%; }
+
+.content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center;
+  padding: 60px 80px;
+  position: relative; z-index: 2;
+}
+
+.logo-wrap {
+  margin-bottom: 44px;
+}
+.logo-wrap img {
+  height: 56px;
+}
+
+.divider-line {
+  width: 80px; height: 3px;
+  background: linear-gradient(to right, #008BD0, #003B70);
+  border-radius: 2px;
+  margin-bottom: 36px;
+}
+
+.label {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: #008BD0;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.main-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 92px; font-weight: 800;
+  line-height: 1.0; letter-spacing: -4px;
+  color: #003B70;
+  margin-bottom: 16px;
+}
+.main-title .accent {
+  position: relative; display: inline-block;
+}
+.main-title .accent::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: 4px;
+  height: 14px;
+  background: rgba(0,139,208,0.2);
+  z-index: -1; border-radius: 4px;
+}
+
+.sub-hook {
+  font-family: 'Inter', sans-serif;
+  font-size: 26px; font-weight: 400;
+  color: rgba(0,59,112,0.45);
+  margin-top: 20px;
+  line-height: 1.5;
+  max-width: 700px;
+}
+.sub-hook strong { color: #003B70; font-weight: 700; }
+
+/* Stats row */
+.stat-row {
+  margin-top: 52px;
+  padding-top: 32px;
+  border-top: 2px solid rgba(0,59,112,0.07);
+  display: flex; gap: 0; width: 100%;
+}
+.stat-item { flex: 1; text-align: center; }
+.stat-item:not(:last-child) { border-right: 1px solid rgba(0,59,112,0.07); }
+.stat-num {
+  font-family: 'Manrope', sans-serif;
+  font-size: 52px; font-weight: 800;
+  color: #008BD0; line-height: 1; margin-bottom: 8px;
+}
+.stat-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; color: rgba(0,59,112,0.35);
+  text-transform: uppercase; letter-spacing: 2px;
+}
+
+/* Tags */
+.tags {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 36px;
+}
+.tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; font-weight: 600;
+  padding: 10px 20px;
+  border: 2px solid rgba(0,59,112,0.1);
+  border-radius: 50px;
+  color: #003B70;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,59,112,0.06);
+}
+
+/* Red arc decoration */
+.citi-arc {
+  position: absolute; top: 56px; right: 70px;
+  width: 100px; height: 50px;
+  border-top: 4px solid #E1251B;
+  border-left: 4px solid #E1251B;
+  border-right: 4px solid #E1251B;
+  border-radius: 50px 50px 0 0;
+  opacity: 0.35;
+}
+
+.footer-bar {
+  padding: 20px 70px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(0,59,112,0.08);
+  position: relative; z-index: 6;
+}
+.footer-text { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(0,59,112,0.25); letter-spacing: 1px; }
+.slide-num { font-family: 'Inter', sans-serif; font-size: 17px; color: rgba(0,59,112,0.25); letter-spacing: 2px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-accent">
+    <div class="bar-blue"></div><div class="bar-light"></div><div class="bar-red"></div>
+  </div>
+  <div class="circle-bg"></div>
+  <div class="circle-bg-2"></div>
+  <div class="citi-arc"></div>
+
+  <div class="dots-pattern">
+    <div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div>
+    <div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div>
+    <div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div>
+    <div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div><div class="dot-p"></div>
+  </div>
+
+  <div class="content">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Citi">
+    </div>
+
+    <div class="divider-line"></div>
+
+    <div class="label">Commercial Banking</div>
+
+    <div class="main-title">
+      Smart<br>Treasury<br>
+      <span class="accent">Modern CFO</span>
+    </div>
+
+    <div class="sub-hook">
+      <strong>Real-time visibility. Automated optimization.</strong><br>
+      One platform to manage global cash, liquidity, and risk — so your treasury works as fast as your business.
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="stat-num">95+</div>
+        <div class="stat-label">Countries</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$4T</div>
+        <div class="stat-label">Daily Flows</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Platform</div>
+      </div>
+    </div>
+
+    <div class="tags">
+      <div class="tag">Cash Management</div>
+      <div class="tag">Liquidity</div>
+      <div class="tag">FX Hedging</div>
+      <div class="tag">Trade Finance</div>
+      <div class="tag">Payments</div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">Citi Commercial Banking</div>
+    <div class="slide-num">01 / 08</div>
+    <div class="footer-text">citi.com/commercial</div>
+  </div>
+</div>
+</body>
+</html>

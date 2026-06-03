@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1350px; overflow: hidden; }
+
+.slide {
+  width: 1080px; height: 1350px;
+  background: #F7F9FC;
+  position: relative;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.top-accent {
+  display: flex; height: 8px; width: 100%;
+}
+.bar-blue { flex: 3; background: #003B70; }
+.bar-light { flex: 2; background: #008BD0; }
+.bar-red { flex: 1; background: #E1251B; }
+
+.accent-line {
+  position: absolute; left: 0; top: 20%; height: 60%; width: 3px;
+  background: linear-gradient(to bottom, transparent, rgba(0,139,208,0.4), transparent);
+}
+
+.top-bar {
+  padding: 48px 70px 0 70px;
+  position: relative; z-index: 2;
+}
+
+.label {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: #008BD0;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.label::before {
+  content: ''; display: block;
+  width: 28px; height: 2px; background: #008BD0;
+}
+
+.heading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 76px; font-weight: 800;
+  line-height: 0.95; letter-spacing: -3px;
+  color: #003B70; margin-bottom: 16px;
+}
+.heading .accent { color: #008BD0; }
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px; color: rgba(0,59,112,0.4);
+  line-height: 1.5;
+}
+
+.content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 28px 70px;
+  position: relative; z-index: 2;
+}
+
+/* Flow steps */
+.flow-container {
+  display: flex; flex-direction: column; gap: 0; align-items: center;
+}
+
+.flow-step {
+  display: flex; align-items: center; gap: 24px; width: 100%;
+  padding: 26px 28px;
+  background: #ffffff;
+  border: 1px solid rgba(0,59,112,0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,59,112,0.05);
+}
+.flow-step.highlight {
+  background: #fff;
+  border-color: rgba(0,139,208,0.25);
+  box-shadow: 0 4px 24px rgba(0,139,208,0.1);
+}
+
+.flow-num {
+  width: 52px; height: 52px; flex-shrink: 0;
+  background: rgba(0,139,208,0.08);
+  border: 2px solid #008BD0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px; font-weight: 800;
+  color: #008BD0;
+}
+
+.flow-content { flex: 1; }
+
+.flow-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 26px; font-weight: 700;
+  color: #003B70; margin-bottom: 6px;
+}
+
+.flow-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px; color: rgba(0,59,112,0.45);
+  line-height: 1.4;
+}
+
+.flow-arrow {
+  display: flex; justify-content: center; padding: 6px 0;
+  color: rgba(0,139,208,0.35); font-size: 28px;
+}
+
+/* Bottom highlight */
+.highlight-bar {
+  margin: 20px 70px 0 70px;
+  padding: 22px 28px;
+  background: #fff;
+  border: 1px solid rgba(0,139,208,0.15);
+  border-left: 4px solid #008BD0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,59,112,0.06);
+  display: flex; align-items: center; gap: 16px;
+  position: relative; z-index: 2;
+}
+.highlight-icon { font-size: 26px; }
+.highlight-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 500;
+  color: rgba(0,59,112,0.55);
+}
+.highlight-text strong { color: #003B70; font-weight: 700; }
+
+.footer-bar {
+  padding: 20px 70px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(0,59,112,0.08);
+  position: relative; z-index: 6;
+  margin-top: auto;
+}
+.footer-text { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(0,59,112,0.25); letter-spacing: 1px; }
+.slide-num { font-family: 'Inter', sans-serif; font-size: 17px; color: rgba(0,59,112,0.25); letter-spacing: 2px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-accent">
+    <div class="bar-blue"></div><div class="bar-light"></div><div class="bar-red"></div>
+  </div>
+  <div class="accent-line"></div>
+
+  <div class="top-bar">
+    <div class="label">The Solution</div>
+    <div class="heading">What Modern<br>Treasury <span class="accent">Looks Like</span></div>
+    <div class="subtitle">Four pillars. One integrated platform. Zero spreadsheets.</div>
+  </div>
+
+  <div class="content">
+    <div class="flow-container">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <div class="flow-content">
+          <div class="flow-title">Real-Time Visibility</div>
+          <div class="flow-desc">Consolidated view of every account, every entity, every currency — updated in real time, not end-of-day.</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">&#8595;</div>
+
+      <div class="flow-step highlight">
+        <div class="flow-num">02</div>
+        <div class="flow-content">
+          <div class="flow-title">Automated Sweeps</div>
+          <div class="flow-desc">Rules-based cash concentration and zero-balancing across accounts — no manual transfers, no idle balances.</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">&#8595;</div>
+
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <div class="flow-content">
+          <div class="flow-title">Predictive Positioning</div>
+          <div class="flow-desc">AI-driven cash forecasting that anticipates inflows and outflows — position cash before you need it.</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">&#8595;</div>
+
+      <div class="flow-step highlight">
+        <div class="flow-num">04</div>
+        <div class="flow-content">
+          <div class="flow-title">Optimized Returns</div>
+          <div class="flow-desc">Automatically deploy surplus cash into short-term instruments — money markets, repos, time deposits.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-bar">
+    <div class="highlight-icon">&#9889;</div>
+    <div class="highlight-text"><strong>Result:</strong> From 24hr lag to real-time. From manual to autonomous. From cost center to profit driver.</div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">Citi Commercial Banking</div>
+    <div class="slide-num">03 / 08</div>
+    <div class="footer-text">citi.com/commercial</div>
+  </div>
+</div>
+</body>
+</html>

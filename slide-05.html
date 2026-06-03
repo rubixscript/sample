@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1350px; overflow: hidden; }
+
+.slide {
+  width: 1080px; height: 1350px;
+  background: #F7F9FC;
+  position: relative;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.top-accent {
+  display: flex; height: 8px; width: 100%;
+}
+.bar-blue { flex: 3; background: #003B70; }
+.bar-light { flex: 2; background: #008BD0; }
+.bar-red { flex: 1; background: #E1251B; }
+
+.accent-line {
+  position: absolute; left: 0; top: 20%; height: 60%; width: 3px;
+  background: linear-gradient(to bottom, transparent, rgba(0,59,112,0.3), transparent);
+}
+
+.top-bar {
+  padding: 48px 70px 0 70px;
+  position: relative; z-index: 2;
+}
+
+.label {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: #008BD0;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.label::before {
+  content: ''; display: block;
+  width: 28px; height: 2px; background: #008BD0;
+}
+
+.heading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 72px; font-weight: 800;
+  line-height: 0.95; letter-spacing: -3px;
+  color: #003B70; margin-bottom: 16px;
+}
+.heading .accent { color: #008BD0; }
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px; color: rgba(0,59,112,0.4);
+  line-height: 1.5;
+}
+
+.content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 70px;
+  position: relative; z-index: 2;
+}
+
+/* Decision Tree */
+.tree {
+  display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%;
+}
+
+.tree-node {
+  padding: 22px 44px;
+  background: #fff;
+  border: 2px solid rgba(0,59,112,0.12);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,59,112,0.06);
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px; font-weight: 700;
+  color: #003B70; text-align: center;
+}
+.tree-node.start {
+  background: #003B70;
+  border-color: #003B70;
+  color: #fff;
+}
+
+.tree-connector {
+  width: 3px; height: 32px;
+  background: rgba(0,59,112,0.15);
+}
+
+.tree-diamond-wrap {
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.tree-diamond {
+  width: 180px; height: 180px;
+  background: #fff;
+  border: 2px solid #008BD0;
+  transform: rotate(45deg);
+  display: flex; align-items: center; justify-content: center;
+  margin: 16px 0;
+  box-shadow: 0 6px 24px rgba(0,139,208,0.1);
+  border-radius: 8px;
+}
+.tree-diamond span {
+  transform: rotate(-45deg);
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: #008BD0; text-align: center;
+  line-height: 1.3;
+}
+
+/* Branches */
+.tree-branches {
+  display: flex; gap: 40px; align-items: flex-start;
+  margin-top: 16px;
+  width: 100%; justify-content: center;
+}
+
+.tree-branch {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  flex: 1; max-width: 280px;
+}
+
+.branch-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px; font-weight: 800;
+  letter-spacing: 2px;
+}
+.branch-label.yes { color: #10B981; }
+.branch-label.no { color: #E1251B; }
+
+.branch-card {
+  width: 100%;
+  padding: 22px 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,59,112,0.06);
+}
+.branch-card.green {
+  background: #fff;
+  border: 2px solid #10B981;
+}
+.branch-card.red {
+  background: #fff;
+  border: 2px solid #E1251B;
+}
+
+.branch-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px; font-weight: 700;
+  margin-bottom: 6px;
+}
+.branch-card.green .branch-title { color: #10B981; }
+.branch-card.red .branch-title { color: #E1251B; }
+
+.branch-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px; color: rgba(0,59,112,0.45);
+  line-height: 1.4;
+}
+
+/* Sub-decision for NO branch */
+.sub-diamond {
+  width: 140px; height: 140px;
+  background: #fff;
+  border: 2px solid rgba(0,59,112,0.15);
+  transform: rotate(45deg);
+  display: flex; align-items: center; justify-content: center;
+  margin: 12px 0;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,59,112,0.05);
+}
+.sub-diamond span {
+  transform: rotate(-45deg);
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px; font-weight: 600;
+  color: #003B70; text-align: center;
+  line-height: 1.3;
+}
+
+.sub-branches {
+  display: flex; gap: 16px; width: 100%;
+}
+.sub-branch {
+  flex: 1;
+  padding: 16px 12px;
+  background: #fff;
+  border: 1px solid rgba(0,59,112,0.1);
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,59,112,0.04);
+}
+.sub-branch-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; font-weight: 700;
+  color: #003B70; margin-bottom: 4px;
+}
+.sub-branch-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; color: rgba(0,59,112,0.4);
+}
+
+.footer-bar {
+  padding: 20px 70px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(0,59,112,0.08);
+  position: relative; z-index: 6;
+  margin-top: auto;
+}
+.footer-text { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(0,59,112,0.25); letter-spacing: 1px; }
+.slide-num { font-family: 'Inter', sans-serif; font-size: 17px; color: rgba(0,59,112,0.25); letter-spacing: 2px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-accent">
+    <div class="bar-blue"></div><div class="bar-light"></div><div class="bar-red"></div>
+  </div>
+  <div class="accent-line"></div>
+
+  <div class="top-bar">
+    <div class="label">Decision Logic</div>
+    <div class="heading">Intelligent Cash<br><span class="accent">Positioning</span></div>
+    <div class="subtitle">Your surplus works 24/7 — automatically routed to the highest-yield option.</div>
+  </div>
+
+  <div class="content">
+    <div class="tree">
+      <div class="tree-node start">&#128176; Cash Surplus Detected</div>
+      <div class="tree-connector"></div>
+
+      <div class="tree-diamond">
+        <span>Above<br>threshold?</span>
+      </div>
+
+      <div class="tree-branches">
+        <!-- YES branch -->
+        <div class="tree-branch">
+          <div class="branch-label yes">YES &#10003;</div>
+          <div class="branch-card green">
+            <div class="branch-title">Auto-Sweep</div>
+            <div class="branch-desc">Concentrate into master account and deploy to overnight instruments</div>
+          </div>
+          <div class="sub-branches" style="margin-top: 8px;">
+            <div class="sub-branch">
+              <div class="sub-branch-title">Money Market</div>
+              <div class="sub-branch-desc">Low risk, same-day</div>
+            </div>
+            <div class="sub-branch">
+              <div class="sub-branch-title">Time Deposit</div>
+              <div class="sub-branch-desc">Higher yield, 30d</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NO branch -->
+        <div class="tree-branch">
+          <div class="branch-label no">NO &#10007;</div>
+          <div class="branch-card red">
+            <div class="branch-title">Hold &amp; Monitor</div>
+            <div class="branch-desc">Maintain operating buffer, alert treasury if balance drops below floor</div>
+          </div>
+          <div class="sub-branches" style="margin-top: 8px;">
+            <div class="sub-branch">
+              <div class="sub-branch-title">Set Alert</div>
+              <div class="sub-branch-desc">Notify at floor</div>
+            </div>
+            <div class="sub-branch">
+              <div class="sub-branch-title">Forecast</div>
+              <div class="sub-branch-desc">Predict next surplus</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">Citi Commercial Banking</div>
+    <div class="slide-num">05 / 08</div>
+    <div class="footer-text">citi.com/commercial</div>
+  </div>
+</div>
+</body>
+</html>

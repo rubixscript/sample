@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1350px; overflow: hidden; }
+
+.slide {
+  width: 1080px; height: 1350px;
+  background: #F7F9FC;
+  position: relative;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.top-accent {
+  display: flex; height: 8px; width: 100%;
+}
+.bar-blue { flex: 3; background: #003B70; }
+.bar-light { flex: 2; background: #008BD0; }
+.bar-red { flex: 1; background: #E1251B; }
+
+.accent-line {
+  position: absolute; left: 0; top: 20%; height: 60%; width: 3px;
+  background: linear-gradient(to bottom, transparent, rgba(225,37,27,0.4), transparent);
+}
+
+.top-bar {
+  padding: 48px 70px 0 70px;
+  position: relative; z-index: 2;
+}
+
+.label {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: #E1251B;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.label::before {
+  content: ''; display: block;
+  width: 28px; height: 2px; background: #E1251B;
+}
+
+.heading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 76px; font-weight: 800;
+  line-height: 0.95; letter-spacing: -3px;
+  color: #003B70; margin-bottom: 16px;
+}
+.heading .accent { color: #E1251B; }
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px; color: rgba(0,59,112,0.4);
+  line-height: 1.5;
+}
+
+.content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 28px 70px;
+  position: relative; z-index: 2;
+}
+
+/* Pain point cards */
+.pain-cards {
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.pain-card {
+  display: flex; align-items: flex-start; gap: 22px;
+  padding: 26px 28px;
+  background: #ffffff;
+  border: 1px solid rgba(0,59,112,0.08);
+  border-left: 4px solid #E1251B;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,59,112,0.06);
+}
+
+.pain-icon {
+  width: 52px; height: 52px; flex-shrink: 0;
+  background: rgba(225,37,27,0.08);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+
+.pain-content { flex: 1; }
+
+.pain-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px; font-weight: 700;
+  color: #003B70;
+  margin-bottom: 6px;
+}
+
+.pain-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px; font-weight: 400;
+  color: rgba(0,59,112,0.45);
+  line-height: 1.4;
+}
+
+.pain-stat {
+  font-family: 'Manrope', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: #E1251B;
+  margin-top: 6px;
+}
+
+/* Bottom callout */
+.bottom-callout {
+  margin: 20px 70px 0 70px;
+  padding: 22px 28px;
+  background: #fff;
+  border: 1px solid rgba(0,139,208,0.15);
+  border-left: 4px solid #008BD0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,59,112,0.06);
+  position: relative; z-index: 2;
+}
+.callout-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 21px; font-weight: 500;
+  color: rgba(0,59,112,0.55);
+  line-height: 1.5;
+}
+.callout-text strong { color: #003B70; font-weight: 700; }
+
+.footer-bar {
+  padding: 20px 70px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(0,59,112,0.08);
+  position: relative; z-index: 6;
+  margin-top: auto;
+}
+.footer-text { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(0,59,112,0.25); letter-spacing: 1px; }
+.slide-num { font-family: 'Inter', sans-serif; font-size: 17px; color: rgba(0,59,112,0.25); letter-spacing: 2px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-accent">
+    <div class="bar-blue"></div><div class="bar-light"></div><div class="bar-red"></div>
+  </div>
+  <div class="accent-line"></div>
+
+  <div class="top-bar">
+    <div class="label">The Problem</div>
+    <div class="heading">The Hidden<br><span class="accent">Cost</span> of<br>Manual Treasury</div>
+    <div class="subtitle">Most CFOs don't see the money they're losing every single day.</div>
+  </div>
+
+  <div class="content">
+    <div class="pain-cards">
+      <div class="pain-card">
+        <div class="pain-icon">&#128337;</div>
+        <div class="pain-content">
+          <div class="pain-title">Manual Reconciliation</div>
+          <div class="pain-desc">Finance teams spend hours matching transactions across fragmented bank portals and spreadsheets.</div>
+          <div class="pain-stat">12+ hrs/week wasted</div>
+        </div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-icon">&#128065;</div>
+        <div class="pain-content">
+          <div class="pain-title">Fragmented Visibility</div>
+          <div class="pain-desc">Cash positions scattered across 15+ bank accounts with no single source of truth until end-of-day.</div>
+          <div class="pain-stat">24hr blind spots</div>
+        </div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-icon">&#128176;</div>
+        <div class="pain-content">
+          <div class="pain-title">Idle Cash Sitting Uninvested</div>
+          <div class="pain-desc">Surplus balances earn nothing while short-term investment windows close before you even see them.</div>
+          <div class="pain-stat">$2.3M avg. annual loss</div>
+        </div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-icon">&#127760;</div>
+        <div class="pain-content">
+          <div class="pain-title">FX Exposure Unhedged</div>
+          <div class="pain-desc">Cross-border payables and receivables swing with currency volatility, eating into margins.</div>
+          <div class="pain-stat">3-7% margin erosion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-callout">
+    <div class="callout-text"><strong>The real cost isn't in fees.</strong> It's in the opportunities your treasury misses every single day.</div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">Citi Commercial Banking</div>
+    <div class="slide-num">02 / 08</div>
+    <div class="footer-text">citi.com/commercial</div>
+  </div>
+</div>
+</body>
+</html>
