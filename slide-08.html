@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1350px; overflow: hidden; }
+
+.slide {
+  width: 1080px; height: 1350px;
+  background: #F7F9FC;
+  position: relative;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.top-accent {
+  display: flex; height: 8px; width: 100%;
+}
+.bar-blue { flex: 3; background: #003B70; }
+.bar-light { flex: 2; background: #008BD0; }
+.bar-red { flex: 1; background: #E1251B; }
+
+/* Decorative circles */
+.circle-bg {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  border: 2px solid rgba(0,59,112,0.04);
+  border-radius: 50%;
+}
+.circle-bg-2 {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  border: 2px solid rgba(0,59,112,0.03);
+  border-radius: 50%;
+}
+
+/* Red arc */
+.citi-arc {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -80%);
+  width: 160px; height: 80px;
+  border-top: 5px solid #E1251B;
+  border-left: 5px solid #E1251B;
+  border-right: 5px solid #E1251B;
+  border-radius: 80px 80px 0 0;
+  opacity: 0.2;
+}
+
+.content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center;
+  padding: 70px 80px;
+  position: relative; z-index: 2;
+}
+
+.logo-wrap {
+  margin-bottom: 44px;
+}
+.logo-wrap img {
+  height: 48px;
+}
+
+.cta-icon {
+  font-size: 64px;
+  color: rgba(0,139,208,0.2);
+  margin-bottom: 28px;
+}
+
+.heading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 84px; font-weight: 800;
+  line-height: 1.0; letter-spacing: -4px;
+  color: #003B70;
+  margin-bottom: 24px;
+}
+.heading .accent { color: #008BD0; }
+
+.body-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 28px; font-weight: 400;
+  color: rgba(0,59,112,0.45);
+  line-height: 1.5;
+  max-width: 700px;
+  margin-bottom: 40px;
+}
+
+/* CTA button */
+.cta-button {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 22px 52px;
+  background: #003B70;
+  border-radius: 60px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 32px rgba(0,59,112,0.2);
+}
+.cta-button-text {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px; font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+.cta-arrow {
+  font-size: 24px; color: #008BD0;
+}
+
+/* Contact info */
+.contact-row {
+  display: flex; gap: 32px; align-items: center;
+  margin-top: 12px;
+}
+.contact-item {
+  display: flex; align-items: center; gap: 10px;
+}
+.contact-icon {
+  font-size: 20px;
+}
+.contact-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px; font-weight: 500;
+  color: rgba(0,59,112,0.4);
+}
+
+/* Divider */
+.cta-divider {
+  width: 80px; height: 2px;
+  background: rgba(0,59,112,0.1);
+  margin: 32px 0;
+}
+
+/* Benefit badges */
+.benefit-row {
+  display: flex; gap: 16px; margin-top: 8px;
+}
+.benefit-badge {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 20px;
+  background: #fff;
+  border: 1px solid rgba(0,59,112,0.08);
+  border-radius: 50px;
+  box-shadow: 0 2px 8px rgba(0,59,112,0.05);
+}
+.benefit-check {
+  color: #10B981; font-size: 18px; font-weight: 700;
+}
+.benefit-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: #003B70;
+}
+
+.footer-bar {
+  padding: 20px 70px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(0,59,112,0.08);
+  position: relative; z-index: 6;
+}
+.footer-text { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(0,59,112,0.25); letter-spacing: 1px; }
+.slide-num { font-family: 'Inter', sans-serif; font-size: 17px; color: rgba(0,59,112,0.25); letter-spacing: 2px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-accent">
+    <div class="bar-blue"></div><div class="bar-light"></div><div class="bar-red"></div>
+  </div>
+  <div class="circle-bg"></div>
+  <div class="circle-bg-2"></div>
+  <div class="citi-arc"></div>
+
+  <div class="content">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Citi">
+    </div>
+
+    <div class="cta-icon">&#10022;</div>
+
+    <div class="heading">Let's Optimize<br>Your <span class="accent">Treasury</span></div>
+
+    <div class="body-text">
+      Schedule a consultation with your Citi advisor. We'll map your current state and show you exactly where the gains are.
+    </div>
+
+    <div class="cta-button">
+      <span class="cta-button-text">Schedule a Consultation</span>
+      <span class="cta-arrow">&#8594;</span>
+    </div>
+
+    <div class="contact-row">
+      <div class="contact-item">
+        <span class="contact-icon">&#128231;</span>
+        <span class="contact-text">treasury@citi.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">&#128222;</span>
+        <span class="contact-text">1-800-CITI-BANK</span>
+      </div>
+    </div>
+
+    <div class="cta-divider"></div>
+
+    <div class="benefit-row">
+      <div class="benefit-badge">
+        <span class="benefit-check">&#10003;</span>
+        <span class="benefit-text">No commitment</span>
+      </div>
+      <div class="benefit-badge">
+        <span class="benefit-check">&#10003;</span>
+        <span class="benefit-text">Free assessment</span>
+      </div>
+      <div class="benefit-badge">
+        <span class="benefit-check">&#10003;</span>
+        <span class="benefit-text">Live in 4 weeks</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">Citi Commercial Banking</div>
+    <div class="slide-num">08 / 08</div>
+    <div class="footer-text">citi.com/commercial</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1350px; overflow: hidden; }
+
+.slide {
+  width: 1080px; height: 1350px;
+  background: #F7F9FC;
+  position: relative;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.top-accent {
+  display: flex; height: 8px; width: 100%;
+}
+.bar-blue { flex: 3; background: #003B70; }
+.bar-light { flex: 2; background: #008BD0; }
+.bar-red { flex: 1; background: #E1251B; }
+
+.accent-line {
+  position: absolute; left: 0; top: 20%; height: 60%; width: 3px;
+  background: linear-gradient(to bottom, transparent, rgba(0,139,208,0.4), transparent);
+}
+
+.top-bar {
+  padding: 48px 70px 0 70px;
+  position: relative; z-index: 2;
+}
+
+.label {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: #008BD0;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.label::before {
+  content: ''; display: block;
+  width: 28px; height: 2px; background: #008BD0;
+}
+
+.heading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 76px; font-weight: 800;
+  line-height: 0.95; letter-spacing: -3px;
+  color: #003B70; margin-bottom: 16px;
+}
+.heading .accent { color: #008BD0; }
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px; color: rgba(0,59,112,0.4);
+  line-height: 1.5;
+}
+
+.content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 28px 70px;
+  position: relative; z-index: 2;
+}
+
+/* Big stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  padding: 32px 20px;
+  background: #ffffff;
+  border: 1px solid rgba(0,59,112,0.08);
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,59,112,0.06);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: #008BD0;
+}
+
+.stat-value {
+  font-family: 'Manrope', sans-serif;
+  font-size: 56px; font-weight: 800;
+  color: #003B70; line-height: 1;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px; font-weight: 600;
+  color: rgba(0,59,112,0.4);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.stat-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; color: rgba(0,59,112,0.35);
+  line-height: 1.4;
+}
+
+/* Feature list */
+.features {
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.feature-item {
+  display: flex; align-items: center; gap: 18px;
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid rgba(0,59,112,0.08);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,59,112,0.05);
+}
+
+.feature-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: rgba(0,139,208,0.08);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+
+.feature-text {
+  flex: 1;
+}
+
+.feature-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: #003B70; margin-bottom: 4px;
+}
+
+.feature-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 17px; color: rgba(0,59,112,0.4);
+  line-height: 1.4;
+}
+
+/* Callout */
+.callout {
+  margin-top: 20px;
+  padding: 22px 28px;
+  background: #fff;
+  border: 1px solid rgba(0,139,208,0.15);
+  border-left: 4px solid #008BD0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,59,112,0.06);
+}
+.callout-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 500;
+  color: rgba(0,59,112,0.55);
+  line-height: 1.5;
+}
+.callout-text strong { color: #003B70; font-weight: 700; }
+
+.footer-bar {
+  padding: 20px 70px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(0,59,112,0.08);
+  position: relative; z-index: 6;
+  margin-top: auto;
+}
+.footer-text { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(0,59,112,0.25); letter-spacing: 1px; }
+.slide-num { font-family: 'Inter', sans-serif; font-size: 17px; color: rgba(0,59,112,0.25); letter-spacing: 2px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-accent">
+    <div class="bar-blue"></div><div class="bar-light"></div><div class="bar-red"></div>
+  </div>
+  <div class="accent-line"></div>
+
+  <div class="top-bar">
+    <div class="label">Global Network</div>
+    <div class="heading">Global Scale,<br><span class="accent">Local Precision</span></div>
+    <div class="subtitle">The world's most extensive commercial banking network — at your fingertips.</div>
+  </div>
+
+  <div class="content">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">95+</div>
+        <div class="stat-label">Countries</div>
+        <div class="stat-desc">Direct presence with local expertise</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">140+</div>
+        <div class="stat-label">Currencies</div>
+        <div class="stat-desc">Real-time FX with competitive spreads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">Clearing</div>
+        <div class="stat-desc">Round-the-clock payment processing</div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature-item">
+        <div class="feature-icon">&#9889;</div>
+        <div class="feature-text">
+          <div class="feature-title">Cross-Border Payments in Minutes</div>
+          <div class="feature-desc">Same-day settlement across major corridors. No more 2-3 day waits for international wires.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#128737;</div>
+        <div class="feature-text">
+          <div class="feature-title">Regulatory Compliance Built In</div>
+          <div class="feature-desc">Automated KYC, AML screening, and sanctions checking — across every jurisdiction you operate in.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#127758;</div>
+        <div class="feature-text">
+          <div class="feature-title">Local Account Structures</div>
+          <div class="feature-desc">In-country accounts with local IBAN/sort codes — receive and pay like a domestic company, anywhere.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-text"><strong>One relationship. One platform. Every market.</strong> No correspondent banking delays, no fragmented portals.</div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">Citi Commercial Banking</div>
+    <div class="slide-num">06 / 08</div>
+    <div class="footer-text">citi.com/commercial</div>
+  </div>
+</div>
+</body>
+</html>

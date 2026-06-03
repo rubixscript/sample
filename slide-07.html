@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1350px; overflow: hidden; }
+
+.slide {
+  width: 1080px; height: 1350px;
+  background: #F7F9FC;
+  position: relative;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.top-accent {
+  display: flex; height: 8px; width: 100%;
+}
+.bar-blue { flex: 3; background: #003B70; }
+.bar-light { flex: 2; background: #008BD0; }
+.bar-red { flex: 1; background: #E1251B; }
+
+.accent-line {
+  position: absolute; left: 0; top: 20%; height: 60%; width: 3px;
+  background: linear-gradient(to bottom, transparent, rgba(0,139,208,0.4), transparent);
+}
+
+.top-bar {
+  padding: 48px 70px 0 70px;
+  position: relative; z-index: 2;
+}
+
+.label {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: #008BD0;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.label::before {
+  content: ''; display: block;
+  width: 28px; height: 2px; background: #008BD0;
+}
+
+.heading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 76px; font-weight: 800;
+  line-height: 0.95; letter-spacing: -3px;
+  color: #003B70; margin-bottom: 16px;
+}
+.heading .accent { color: #008BD0; }
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px; color: rgba(0,59,112,0.4);
+  line-height: 1.5;
+}
+
+.content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 28px 70px;
+  position: relative; z-index: 2;
+}
+
+/* Roadmap timeline */
+.roadmap {
+  display: flex; flex-direction: column; gap: 0;
+  position: relative;
+  padding-left: 40px;
+}
+
+/* Vertical line */
+.roadmap::before {
+  content: '';
+  position: absolute;
+  left: 18px; top: 20px; bottom: 20px;
+  width: 3px;
+  background: linear-gradient(to bottom, #008BD0, #003B70);
+  border-radius: 2px;
+}
+
+.roadmap-item {
+  display: flex; align-items: flex-start; gap: 24px;
+  padding: 24px 0;
+  position: relative;
+}
+
+/* Timeline dot */
+.roadmap-dot {
+  position: absolute;
+  left: -40px; top: 30px;
+  width: 36px; height: 36px;
+  background: #fff;
+  border: 3px solid #008BD0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0,139,208,0.15);
+}
+.roadmap-item.active .roadmap-dot {
+  background: #008BD0;
+  color: #fff;
+}
+
+.roadmap-card {
+  flex: 1;
+  padding: 28px 28px;
+  background: #ffffff;
+  border: 1px solid rgba(0,59,112,0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,59,112,0.06);
+}
+.roadmap-item.active .roadmap-card {
+  border-color: rgba(0,139,208,0.2);
+  box-shadow: 0 4px 24px rgba(0,139,208,0.1);
+}
+
+.roadmap-week {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; font-weight: 700;
+  color: #008BD0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.roadmap-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 28px; font-weight: 700;
+  color: #003B70;
+  margin-bottom: 8px;
+}
+
+.roadmap-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px; color: rgba(0,59,112,0.45);
+  line-height: 1.45;
+}
+
+.roadmap-tasks {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+}
+.task-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 600;
+  padding: 6px 14px;
+  background: rgba(0,139,208,0.06);
+  border: 1px solid rgba(0,139,208,0.12);
+  border-radius: 20px;
+  color: #008BD0;
+}
+
+.footer-bar {
+  padding: 20px 70px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(0,59,112,0.08);
+  position: relative; z-index: 6;
+  margin-top: auto;
+}
+.footer-text { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(0,59,112,0.25); letter-spacing: 1px; }
+.slide-num { font-family: 'Inter', sans-serif; font-size: 17px; color: rgba(0,59,112,0.25); letter-spacing: 2px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-accent">
+    <div class="bar-blue"></div><div class="bar-light"></div><div class="bar-red"></div>
+  </div>
+  <div class="accent-line"></div>
+
+  <div class="top-bar">
+    <div class="label">Onboarding</div>
+    <div class="heading">Live in<br><span class="accent">4 Weeks</span></div>
+    <div class="subtitle">From first call to full deployment — here's what the journey looks like.</div>
+  </div>
+
+  <div class="content">
+    <div class="roadmap">
+      <div class="roadmap-item active">
+        <div class="roadmap-dot">&#10003;</div>
+        <div class="roadmap-card">
+          <div class="roadmap-week">Week 1</div>
+          <div class="roadmap-title">Discovery &amp; Assessment</div>
+          <div class="roadmap-desc">Map your current treasury structure, bank relationships, and pain points. Define target operating model.</div>
+          <div class="roadmap-tasks">
+            <div class="task-tag">Account mapping</div>
+            <div class="task-tag">Cash flow analysis</div>
+            <div class="task-tag">Gap assessment</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-item active">
+        <div class="roadmap-dot">&#10003;</div>
+        <div class="roadmap-card">
+          <div class="roadmap-week">Week 2</div>
+          <div class="roadmap-title">Integration &amp; Configuration</div>
+          <div class="roadmap-desc">Connect ERP systems, configure sweep rules, set up multi-entity account structures and approval workflows.</div>
+          <div class="roadmap-tasks">
+            <div class="task-tag">ERP connection</div>
+            <div class="task-tag">Sweep rules</div>
+            <div class="task-tag">User roles</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot">&#9679;</div>
+        <div class="roadmap-card">
+          <div class="roadmap-week">Week 3</div>
+          <div class="roadmap-title">Testing &amp; Validation</div>
+          <div class="roadmap-desc">Parallel run with existing processes. Validate balances, test alert thresholds, and train your team.</div>
+          <div class="roadmap-tasks">
+            <div class="task-tag">Parallel run</div>
+            <div class="task-tag">UAT</div>
+            <div class="task-tag">Training</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot">&#9734;</div>
+        <div class="roadmap-card">
+          <div class="roadmap-week">Week 4</div>
+          <div class="roadmap-title">Go Live &amp; Optimize</div>
+          <div class="roadmap-desc">Full production cutover. Dedicated support team monitors first 30 days and tunes automation rules.</div>
+          <div class="roadmap-tasks">
+            <div class="task-tag">Go-live</div>
+            <div class="task-tag">Monitoring</div>
+            <div class="task-tag">Optimization</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">Citi Commercial Banking</div>
+    <div class="slide-num">07 / 08</div>
+    <div class="footer-text">citi.com/commercial</div>
+  </div>
+</div>
+</body>
+</html>
